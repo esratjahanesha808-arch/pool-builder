@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OasisPools — Luxury Pool Builders | Free 3D Design Consultation</title>
+    <meta name="description" content="Award-winning luxury pool construction, renovation, and maintenance. Get a free in-home consultation with 3D rendering. Serving Beverly Hills & surrounding areas." />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#0F2D5C',
+              secondary: '#1E6FB5',
+              cta: '#B8860B',
+              ctaLight: '#D4A017',
+              background: '#F8FAFC',
+              text: '#1a2e4a',
+            },
+            fontFamily: {
+              heading: ['Cormorant', 'serif'],
+              body: ['Montserrat', 'sans-serif'],
+            },
+          }
+        }
+      }
+    </script>
+    <style type="text/tailwindcss">
+      @import url('https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+      @layer base {
+        body {
+          @apply font-body text-text bg-background overflow-x-hidden;
+        }
+        h1, h2, h3, h4, h5, h6 {
+          @apply font-heading tracking-tight;
+        }
+      }
+
+      @layer components {
+        .glass-panel {
+          @apply bg-white/50 backdrop-blur-xl border border-white/60 shadow-2xl;
+        }
+        .glass-card {
+          @apply bg-white/80 backdrop-blur-sm border border-white/60 rounded-2xl p-8 transition-all duration-300 cursor-pointer shadow-md;
+        }
+        .glass-card:hover {
+          @apply bg-white shadow-xl -translate-y-2;
+        }
+        .btn-cta {
+          @apply bg-cta text-white font-semibold rounded-xl transition-all duration-300 cursor-pointer shadow-lg inline-flex items-center gap-2;
+          background: linear-gradient(135deg, #B8860B, #D4A017);
+        }
+        .btn-cta:hover {
+          @apply -translate-y-0.5 shadow-xl;
+          background: linear-gradient(135deg, #D4A017, #B8860B);
+        }
+        .btn-outline-white {
+          @apply border-2 border-white text-white font-semibold rounded-xl transition-all duration-300 cursor-pointer inline-flex items-center gap-2 backdrop-blur-sm;
+        }
+        .btn-outline-white:hover {
+          @apply bg-white text-primary -translate-y-0.5;
+        }
+        .btn-outline-primary {
+          @apply border-2 border-primary text-primary font-semibold rounded-xl transition-all duration-300 cursor-pointer inline-flex items-center gap-2;
+        }
+        .btn-outline-primary:hover {
+          @apply bg-primary text-white -translate-y-0.5;
+        }
+        .input {
+          @apply w-full px-4 py-3.5 bg-white border border-gray-200 rounded-xl text-text transition-all duration-300 placeholder:text-gray-400 text-sm;
+        }
+        .input:focus {
+          @apply border-secondary outline-none;
+          box-shadow: 0 0 0 3px rgba(30, 111, 181, 0.15);
+        }
+        .section-label {
+          @apply text-sm font-semibold uppercase tracking-[0.2em] text-secondary mb-3 block;
+        }
+        .stat-card {
+          @apply text-center p-6;
+        }
+      }
+
+      @keyframes float {
+        0%, 100% { transform: scale(1.05) translateY(0px); }
+        50% { transform: scale(1.08) translateY(-8px); }
+      }
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes shimmer {
+        0% { background-position: -200% center; }
+        100% { background-position: 200% center; }
+      }
+
+      .hero-img { animation: float 18s ease-in-out infinite; }
+      .fade-up { animation: fadeUp 0.8s ease-out forwards; }
+      .fade-up-delay-1 { animation: fadeUp 0.8s ease-out 0.2s both; }
+      .fade-up-delay-2 { animation: fadeUp 0.8s ease-out 0.4s both; }
+      .fade-up-delay-3 { animation: fadeUp 0.8s ease-out 0.6s both; }
+
+      .hero-overlay {
+        background: linear-gradient(
+          to bottom,
+          rgba(8, 20, 45, 0.55) 0%,
+          rgba(8, 20, 45, 0.45) 40%,
+          rgba(8, 20, 45, 0.65) 75%,
+          rgba(8, 20, 45, 0.85) 100%
+        );
+      }
+
+      .step-line::after {
+        content: '';
+        position: absolute;
+        top: 28px;
+        left: calc(50% + 40px);
+        width: calc(100% - 80px);
+        height: 2px;
+        background: linear-gradient(90deg, #1E6FB5, transparent);
+      }
+
+      .review-stars { color: #D4A017; letter-spacing: 2px; }
+
+      /* Sticky mobile CTA */
+      #sticky-cta {
+        transform: translateY(100%);
+        transition: transform 0.4s ease;
+      }
+      #sticky-cta.visible {
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+
+  <body class="antialiased">
+
+    <!-- ============================================================
+         NAVIGATION
+    ============================================================ -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+      <div class="glass-panel mx-4 lg:mx-auto max-w-7xl mt-3 px-6 py-3.5 rounded-2xl flex justify-between items-center">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 shrink-0">
+          <i data-lucide="waves" class="text-secondary w-7 h-7"></i>
+          <span class="font-heading font-bold text-xl text-primary tracking-tight">Oasis<span class="text-cta">Pools</span></span>
+        </a>
+
+        <!-- Links -->
+        <div class="hidden md:flex gap-7 items-center text-sm font-medium">
+          <a href="#services" class="text-text hover:text-secondary transition-colors">Services</a>
+          <a href="#process" class="text-text hover:text-secondary transition-colors">Our Process</a>
+          <a href="#gallery" class="text-text hover:text-secondary transition-colors">Gallery</a>
+          <a href="#reviews" class="text-text hover:text-secondary transition-colors">Reviews</a>
+          <a href="#about" class="text-text hover:text-secondary transition-colors">About</a>
+        </div>
+
+        <!-- Nav CTA -->
+        <div class="flex items-center gap-4">
+          <a href="tel:5551234567" class="hidden md:flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-secondary transition-colors">
+            <i data-lucide="phone" class="w-4 h-4"></i> (555) 123-4567
+          </a>
+          <a href="#consultation" class="btn-cta text-sm px-5 py-2.5">Free Consultation</a>
+        </div>
+      </div>
+    </nav>
+
+
+    <!-- ============================================================
+         HERO SECTION
+    ============================================================ -->
+    <section class="relative min-h-screen w-full flex items-center justify-center overflow-hidden">
+
+      <!-- Background Pool Image -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&auto=format&fit=crop&w=2400&q=90"
+          alt="Stunning luxury backyard pool at twilight"
+          class="w-full h-full object-cover object-center hero-img"
+          onerror="this.src='https://images.unsplash.com/photo-1571902943202-507ec2618e8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2400&q=90'"
+        />
+        <!-- Rich layered overlay for guaranteed text legibility -->
+        <div class="absolute inset-0 hero-overlay"></div>
+        <!-- Subtle vignette -->
+        <div class="absolute inset-0" style="background: radial-gradient(ellipse at center, transparent 30%, rgba(5,15,35,0.4) 100%);"></div>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="relative z-10 text-center px-4 max-w-5xl mx-auto pt-28 pb-16">
+
+        <!-- Trust Pills -->
+        <div class="fade-up flex flex-wrap justify-center gap-3 mb-8">
+          <span class="flex items-center gap-1.5 bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-semibold px-4 py-1.5 rounded-full">
+            <i data-lucide="star" class="w-3.5 h-3.5 text-ctaLight fill-current"></i> 4.9-Star Rated
+          </span>
+          <span class="flex items-center gap-1.5 bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-semibold px-4 py-1.5 rounded-full">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-green-400"></i> Licensed &amp; Insured
+          </span>
+          <span class="flex items-center gap-1.5 bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-semibold px-4 py-1.5 rounded-full">
+            <i data-lucide="award" class="w-3.5 h-3.5 text-ctaLight"></i> APSP Certified
+          </span>
+          <span class="flex items-center gap-1.5 bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-semibold px-4 py-1.5 rounded-full">
+            <i data-lucide="building" class="w-3.5 h-3.5 text-blue-300"></i> A+ BBB Rating
+          </span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="fade-up-delay-1 font-heading text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[1.05] mb-6 drop-shadow-2xl">
+          Your Dream Pool,<br/>
+          <span class="font-light italic text-white/95">Masterfully Built.</span>
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="fade-up-delay-2 text-lg md:text-xl text-white/90 mb-10 max-w-2xl mx-auto leading-relaxed drop-shadow-lg font-light">
+          Award-winning luxury pool construction with complimentary 3D design rendering and a dedicated project manager from day one to final splash.
+        </p>
+
+        <!-- CTAs -->
+        <div class="fade-up-delay-3 flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+          <a href="#consultation" class="btn-cta text-base px-9 py-4 shadow-2xl">
+            <i data-lucide="calendar" class="w-5 h-5"></i>
+            Get My Free 3D Design
+          </a>
+          <a href="#gallery" class="btn-outline-white text-base px-9 py-4">
+            <i data-lucide="images" class="w-5 h-5"></i>
+            See Our Work
+          </a>
+        </div>
+
+        <!-- Phone CTA -->
+        <div class="fade-up-delay-3 flex justify-center">
+          <a href="tel:5551234567" class="flex items-center gap-2 text-white/80 hover:text-white transition-colors text-sm">
+            <i data-lucide="phone-call" class="w-4 h-4 text-ctaLight"></i>
+            <span>Prefer to talk? Call <strong class="text-white">(555) 123-4567</strong>, we answer 7 days a week</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 animate-bounce">
+        <div class="w-6 h-10 border-2 border-white/40 rounded-full flex justify-center pt-2">
+          <div class="w-1 h-2.5 bg-white/60 rounded-full"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         LEAD CAPTURE FORM (Sticky Overlap)
+    ============================================================ -->
+    <section id="consultation" class="relative z-20 -mt-16 px-4 max-w-4xl mx-auto">
+      <div class="glass-panel rounded-3xl p-8 md:p-10 shadow-2xl">
+        <div class="text-center mb-7">
+          <span class="section-label">Free Consultation, No Obligation</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-primary mb-2">Claim Your Free 3D Design Consultation</h2>
+          <p class="text-text/60 text-sm">Fill in your details and your personal design consultant will call you within 2 hours.</p>
+        </div>
+        <form id="consultation-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-text/60 uppercase tracking-wider mb-1.5">Full Name *</label>
+            <input type="text" placeholder="Jane Smith" class="input" required />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-text/60 uppercase tracking-wider mb-1.5">Phone Number *</label>
+            <input type="tel" placeholder="(555) 000-0000" class="input" required />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-text/60 uppercase tracking-wider mb-1.5">Email Address *</label>
+            <input type="email" placeholder="jane@email.com" class="input" required />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-text/60 uppercase tracking-wider mb-1.5">Property Address</label>
+            <input type="text" placeholder="123 Main St, Beverly Hills" class="input" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-text/60 uppercase tracking-wider mb-1.5">I'm Interested In</label>
+            <select class="input">
+              <option value="">Select a service...</option>
+              <option>New Pool Construction</option>
+              <option>Pool Remodeling / Renovation</option>
+              <option>Weekly Pool Maintenance</option>
+              <option>Equipment Repair / Upgrade</option>
+              <option>Outdoor Living / Landscape Design</option>
+              <option>Not sure yet, I'd like to explore options</option>
+            </select>
+          </div>
+          <div class="md:col-span-2 flex items-start gap-3">
+            <input type="checkbox" id="sms-opt-in" class="mt-1 accent-secondary shrink-0" />
+            <label for="sms-opt-in" class="text-xs text-text/50 leading-relaxed">I agree to receive SMS updates about my consultation and project. Message &amp; data rates may apply. Reply STOP to opt out.</label>
+          </div>
+          <div class="md:col-span-2">
+            <button type="submit" class="btn-cta w-full justify-center py-4 text-base">
+              <i data-lucide="calendar-check" class="w-5 h-5"></i>
+              Schedule My Free Consultation
+            </button>
+            <p class="text-center text-xs text-text/40 mt-3 flex items-center justify-center gap-1.5">
+              <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+              100% private. We never share your information.
+            </p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         TRUST / STATS BAR
+    ============================================================ -->
+    <section class="py-20 bg-background" id="about" style="scroll-margin-top: 90px;">
+      <div class="max-w-6xl mx-auto px-4">
+        <!-- Logo-style trust badges -->
+        <p class="text-center text-xs uppercase tracking-[0.25em] text-text/40 font-semibold mb-10">Trusted &amp; Recognized By</p>
+        <div class="flex flex-wrap justify-center items-center gap-8 md:gap-14 mb-16 opacity-50 grayscale">
+          <div class="flex items-center gap-2 font-heading text-xl font-bold text-text"><i data-lucide="star" class="text-cta w-5 h-5"></i> Houzz Best of 2024</div>
+          <div class="flex items-center gap-2 font-heading text-xl font-bold text-text"><i data-lucide="shield" class="text-primary w-5 h-5"></i> A+ BBB</div>
+          <div class="flex items-center gap-2 font-heading text-xl font-bold text-text"><i data-lucide="award" class="text-cta w-5 h-5"></i> APSP Member</div>
+          <div class="flex items-center gap-2 font-heading text-xl font-bold text-text"><i data-lucide="check-circle" class="text-primary w-5 h-5"></i> Google Guaranteed</div>
+          <div class="flex items-center gap-2 font-heading text-xl font-bold text-text"><i data-lucide="building-2" class="text-cta w-5 h-5"></i> Forbes Top Builder</div>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-0 border border-gray-100 rounded-3xl overflow-hidden shadow-md bg-white">
+          <div class="stat-card border-b md:border-b-0 md:border-r border-gray-100 py-10">
+            <p class="font-heading text-5xl font-bold text-primary mb-2">500+</p>
+            <p class="text-sm text-text/60 font-medium">Pools Completed</p>
+          </div>
+          <div class="stat-card border-b md:border-b-0 md:border-r border-gray-100 py-10">
+            <p class="font-heading text-5xl font-bold text-primary mb-2">15</p>
+            <p class="text-sm text-text/60 font-medium">Years of Excellence</p>
+          </div>
+          <div class="stat-card border-r border-gray-100 py-10">
+            <p class="font-heading text-5xl font-bold text-primary mb-2">4.9<span class="text-2xl text-cta">★</span></p>
+            <p class="text-sm text-text/60 font-medium">Average Star Rating</p>
+          </div>
+          <div class="stat-card py-10">
+            <p class="font-heading text-5xl font-bold text-primary mb-2">100%</p>
+            <p class="text-sm text-text/60 font-medium">Satisfaction Guaranteed</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         SERVICES
+    ============================================================ -->
+    <section id="services" class="py-24 bg-white relative overflow-hidden">
+      <div class="absolute -left-40 top-20 w-[500px] h-[500px] bg-secondary/5 blur-3xl rounded-full pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 relative z-10">
+        <div class="text-center mb-16">
+          <span class="section-label">What We Do</span>
+          <h2 class="text-4xl md:text-5xl font-heading font-bold text-primary mb-4">Complete Pool Solutions</h2>
+          <p class="text-lg text-text/60 max-w-2xl mx-auto">From the first 3D sketch to the weekly cleaning visit — we handle everything so you can simply enjoy your oasis.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Construction -->
+          <div class="glass-card group text-center md:text-left">
+            <div class="w-16 h-16 bg-primary/8 rounded-2xl flex items-center justify-center mb-6 text-primary mx-auto md:mx-0 group-hover:bg-primary group-hover:text-white transition-all duration-300 group-hover:scale-110">
+              <i data-lucide="pen-tool" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-2xl font-heading font-bold text-primary mb-3">Custom Construction</h3>
+            <p class="text-text/60 mb-6 leading-relaxed">Gunite and fiberglass pool installations with premium stone finishes, LED lighting, smart automation, and waterfalls.</p>
+            <div class="flex items-center gap-1 text-xs text-text/40 mb-4">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i> Avg. project: 8 to 12 weeks
+            </div>
+            <a href="#consultation" class="text-secondary font-semibold flex items-center gap-1 group-hover:gap-2 transition-all text-sm">
+              Get a Free Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Remodeling -->
+          <div class="glass-card group text-center md:text-left">
+            <div class="w-16 h-16 bg-primary/8 rounded-2xl flex items-center justify-center mb-6 text-primary mx-auto md:mx-0 group-hover:bg-primary group-hover:text-white transition-all duration-300 group-hover:scale-110">
+              <i data-lucide="hammer" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-2xl font-heading font-bold text-primary mb-3">Pool Remodeling</h3>
+            <p class="text-text/60 mb-6 leading-relaxed">Breathe new life into an aging pool with new plaster, modern tile, updated coping, energy-efficient equipment, and more.</p>
+            <div class="flex items-center gap-1 text-xs text-text/40 mb-4">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i> Avg. project: 2 to 4 weeks
+            </div>
+            <a href="#consultation" class="text-secondary font-semibold flex items-center gap-1 group-hover:gap-2 transition-all text-sm">
+              Start Your Remodel <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Maintenance -->
+          <div class="glass-card group text-center md:text-left">
+            <div class="w-16 h-16 bg-primary/8 rounded-2xl flex items-center justify-center mb-6 text-primary mx-auto md:mx-0 group-hover:bg-primary group-hover:text-white transition-all duration-300 group-hover:scale-110">
+              <i data-lucide="droplets" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-2xl font-heading font-bold text-primary mb-3">Weekly Maintenance</h3>
+            <p class="text-text/60 mb-6 leading-relaxed">White-glove cleaning, chemical balancing, equipment checks, and digital service reports delivered every week.</p>
+            <div class="flex items-center gap-1 text-xs text-text/40 mb-4">
+              <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i> Plans from $149/mo
+            </div>
+            <a href="#consultation" class="text-secondary font-semibold flex items-center gap-1 group-hover:gap-2 transition-all text-sm">
+              View Maintenance Plans <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         HOW IT WORKS (Process)
+    ============================================================ -->
+    <section id="process" class="py-24 bg-background">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-16">
+          <span class="section-label">Simple &amp; Stress-Free</span>
+          <h2 class="text-4xl md:text-5xl font-heading font-bold text-primary mb-4">How It Works</h2>
+          <p class="text-lg text-text/60 max-w-xl mx-auto">From first call to first swim, we make the process easy, transparent, and exciting.</p>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-8 relative">
+          <!-- Step 1 -->
+          <div class="text-center relative">
+            <div class="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg">
+              <i data-lucide="phone" class="w-7 h-7 text-white"></i>
+            </div>
+            <div class="absolute top-8 left-[calc(50%+32px)] right-0 hidden md:block h-0.5 bg-gradient-to-r from-primary/40 to-transparent"></div>
+            <span class="text-xs font-bold text-secondary uppercase tracking-widest mb-2 block">Step 01</span>
+            <h4 class="font-heading text-xl font-bold text-primary mb-2">Free Consultation</h4>
+            <p class="text-text/60 text-sm leading-relaxed">Call or fill in our form. A design consultant calls you within 2 hours to understand your vision and schedule a site visit.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="text-center relative">
+            <div class="w-16 h-16 bg-secondary rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg">
+              <i data-lucide="layout" class="w-7 h-7 text-white"></i>
+            </div>
+            <div class="absolute top-8 left-[calc(50%+32px)] right-0 hidden md:block h-0.5 bg-gradient-to-r from-secondary/40 to-transparent"></div>
+            <span class="text-xs font-bold text-secondary uppercase tracking-widest mb-2 block">Step 02</span>
+            <h4 class="font-heading text-xl font-bold text-primary mb-2">3D Design &amp; Quote</h4>
+            <p class="text-text/60 text-sm leading-relaxed">We produce a full 3D rendering of your finished pool, free of charge, along with a clear, itemized quote. No surprises.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="text-center relative">
+            <div class="w-16 h-16 bg-cta rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg">
+              <i data-lucide="hard-hat" class="w-7 h-7 text-white"></i>
+            </div>
+            <div class="absolute top-8 left-[calc(50%+32px)] right-0 hidden md:block h-0.5 bg-gradient-to-r from-cta/40 to-transparent"></div>
+            <span class="text-xs font-bold text-cta uppercase tracking-widest mb-2 block">Step 03</span>
+            <h4 class="font-heading text-xl font-bold text-primary mb-2">We Build</h4>
+            <p class="text-text/60 text-sm leading-relaxed">Your dedicated project manager oversees every phase, with weekly photo updates sent straight to your phone.</p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="text-center">
+            <div class="w-16 h-16 bg-green-600 rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg">
+              <i data-lucide="waves" class="w-7 h-7 text-white"></i>
+            </div>
+            <span class="text-xs font-bold text-green-600 uppercase tracking-widest mb-2 block">Step 04</span>
+            <h4 class="font-heading text-xl font-bold text-primary mb-2">Enjoy Your Oasis</h4>
+            <p class="text-text/60 text-sm leading-relaxed">We handle the handover walkthrough, first chemical balance, and remain on call. You just dive in.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         GALLERY / TRANSFORMATIONS
+    ============================================================ -->
+    <section id="gallery" class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+          <div>
+            <span class="section-label">Portfolio</span>
+            <h2 class="text-4xl md:text-5xl font-heading font-bold text-primary mb-3">Transformations</h2>
+            <p class="text-lg text-text/60 max-w-xl">Real backyards, real results. Every pool we build is a one-of-a-kind masterpiece.</p>
+          </div>
+          <a href="#consultation" class="btn-outline-primary mt-6 md:mt-0 px-6 py-3 text-sm">Get Your Free Design</a>
+        </div>
+
+        <!-- 3-image grid -->
+        <div class="flex flex-col md:flex-row gap-5">
+          <!-- Large feature image -->
+          <div class="relative rounded-3xl overflow-hidden group cursor-pointer shadow-xl w-full md:w-7/12 h-72 md:h-[420px]">
+            <img src="https://images.unsplash.com/photo-1576610616656-d3aa5d1f4534?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=85" alt="Luxury Infinity Edge Pool" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-7 left-7 right-7">
+              <span class="bg-cta text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3 inline-block">New Construction</span>
+              <h3 class="text-2xl font-heading text-white font-bold">The Infinity Edge Project</h3>
+              <p class="text-white/70 text-sm mt-1">Beverly Hills, CA &middot; Completed 2025</p>
+            </div>
+          </div>
+
+          <!-- Two stacked images -->
+          <div class="flex flex-col gap-5 w-full md:w-5/12 md:h-[420px]">
+            <div class="relative rounded-3xl overflow-hidden group cursor-pointer shadow-xl h-48" style="flex: 1; min-height: 0;">
+              <img src="https://images.unsplash.com/photo-1572331165267-854da2b10ccc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=85" alt="Modern Geometric Pool" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4">
+                <span class="bg-secondary text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">Full Renovation</span>
+                <h3 class="text-base font-heading text-white font-bold">Modern Geometric Remodel</h3>
+              </div>
+            </div>
+            <div class="relative rounded-3xl overflow-hidden group cursor-pointer shadow-xl h-48" style="flex: 1; min-height: 0;">
+              <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=85" alt="Resort Style Pool" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4">
+                <span class="bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">Resort Style</span>
+                <h3 class="text-base font-heading text-white font-bold">Tropical Lagoon Escape</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-10">
+          <a href="#consultation" class="btn-cta px-8 py-3.5 text-sm">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            Start Designing My Pool
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         TESTIMONIALS / REVIEWS
+    ============================================================ -->
+    <section id="reviews" class="py-24 bg-primary relative overflow-hidden">
+      <div class="absolute inset-0 opacity-5">
+        <div class="absolute top-0 left-0 w-[600px] h-[600px] bg-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-white rounded-full translate-x-1/4 translate-y-1/4"></div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 relative z-10">
+        <div class="text-center mb-16">
+          <span class="text-sm font-semibold uppercase tracking-[0.2em] text-ctaLight mb-3 block">What Homeowners Say</span>
+          <h2 class="text-4xl md:text-5xl font-heading font-bold text-white mb-4">Real Reviews, Real Results</h2>
+          <div class="flex justify-center items-center gap-2 text-ctaLight text-xl mb-2">
+            ★★★★★
+          </div>
+          <p class="text-white/60 text-sm">4.9 stars across 340+ verified Google reviews</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-7">
+          <!-- Review 1 -->
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-8">
+            <div class="review-stars text-lg mb-4">★★★★★</div>
+            <p class="text-white/90 text-sm leading-relaxed mb-6 italic">"OasisPools turned our plain backyard into something straight out of a resort magazine. The 3D rendering they showed us before breaking ground was exactly what we got — no surprises, no shortcuts."</p>
+            <div class="flex items-center gap-4">
+              <div class="w-11 h-11 rounded-full bg-secondary/40 flex items-center justify-center text-white font-bold font-heading text-lg">S</div>
+              <div>
+                <p class="text-white font-semibold text-sm">Sarah &amp; Mark T.</p>
+                <p class="text-white/50 text-xs">Beverly Hills, CA &middot; New Construction</p>
+              </div>
+              <div class="ml-auto">
+                <i data-lucide="badge-check" class="w-5 h-5 text-green-400"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-8 scale-[1.02] shadow-2xl">
+            <div class="review-stars text-lg mb-4">★★★★★</div>
+            <p class="text-white/90 text-sm leading-relaxed mb-6 italic">"We had two other companies flake on us before calling OasisPools. They showed up on time every single day, communicated constantly, and finished ahead of schedule. Absolutely professional."</p>
+            <div class="flex items-center gap-4">
+              <div class="w-11 h-11 rounded-full bg-cta/60 flex items-center justify-center text-white font-bold font-heading text-lg">J</div>
+              <div>
+                <p class="text-white font-semibold text-sm">James R.</p>
+                <p class="text-white/50 text-xs">West Hollywood, CA &middot; Renovation</p>
+              </div>
+              <div class="ml-auto">
+                <i data-lucide="badge-check" class="w-5 h-5 text-green-400"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-8">
+            <div class="review-stars text-lg mb-4">★★★★★</div>
+            <p class="text-white/90 text-sm leading-relaxed mb-6 italic">"Their weekly maintenance team is incredibly thorough. They send a digital report with photos after every visit. My pool has never looked this good and I never have to worry about it."</p>
+            <div class="flex items-center gap-4">
+              <div class="w-11 h-11 rounded-full bg-green-600/50 flex items-center justify-center text-white font-bold font-heading text-lg">L</div>
+              <div>
+                <p class="text-white font-semibold text-sm">Linda &amp; Paul M.</p>
+                <p class="text-white/50 text-xs">Bel Air, CA &middot; Weekly Maintenance</p>
+              </div>
+              <div class="ml-auto">
+                <i data-lucide="badge-check" class="w-5 h-5 text-green-400"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA within reviews -->
+        <div class="text-center mt-14">
+          <a href="#consultation" class="btn-cta px-9 py-4 text-base">
+            <i data-lucide="calendar" class="w-5 h-5"></i>
+            Join 500+ Happy Homeowners and Get My Free Design
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         SERVICE AREAS
+    ============================================================ -->
+    <section class="py-20 bg-background">
+      <div class="max-w-5xl mx-auto px-4 text-center">
+        <span class="section-label">Local Experts</span>
+        <h2 class="text-3xl md:text-4xl font-heading font-bold text-primary mb-4">Serving Southern California</h2>
+        <p class="text-text/60 mb-10 max-w-xl mx-auto">We build and maintain pools across the greater Los Angeles area. Our crews are local with no long drives and no project delays.</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Beverly Hills</span>
+          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">West Hollywood</span>
+          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Bel Air</span>
+          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Malibu</span>
+          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Santa Monica</span>
+          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Brentwood</span>
+          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Calabasas</span>
+          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Encino</span>
+          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Sherman Oaks</span>
+          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Studio City</span>
+          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Pasadena</span>
+          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Glendale</span>
+        </div>
+        <p class="text-text/40 text-xs mt-8">Don't see your city? <a href="#consultation" class="text-secondary underline">Contact us</a>, we likely serve your area.</p>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         MID-PAGE CTA BANNER
+    ============================================================ -->
+    <section class="relative py-0 overflow-hidden">
+      <div class="relative h-72 md:h-80">
+        <img src="https://images.unsplash.com/photo-1572331165267-854da2b10ccc?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Luxury pool" class="w-full h-full object-cover object-center" />
+        <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(8,20,45,0.85) 0%, rgba(8,20,45,0.6) 60%, rgba(8,20,45,0.3) 100%);"></div>
+        <div class="absolute inset-0 flex items-center">
+          <div class="max-w-7xl mx-auto px-8 w-full">
+            <div class="max-w-xl">
+              <p class="text-white/70 text-sm font-semibold uppercase tracking-widest mb-3">Limited Consultation Slots</p>
+              <h2 class="font-heading text-3xl md:text-4xl font-bold text-white mb-5 leading-tight">Ready to See Your Dream Pool in 3D Before We Build?</h2>
+              <a href="#consultation" class="btn-cta px-8 py-4 text-base">
+                <i data-lucide="calendar" class="w-5 h-5"></i>
+                Claim My Free 3D Design
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         FOOTER
+    ============================================================ -->
+    <footer class="bg-primary text-white/75 pt-20 pb-10">
+      <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-12">
+        <!-- Brand -->
+        <div class="col-span-1 md:col-span-2">
+          <a href="#" class="flex items-center gap-2 mb-5 text-white">
+            <i data-lucide="waves" class="w-8 h-8"></i>
+            <span class="font-heading font-bold text-2xl tracking-tight">Oasis<span class="text-ctaLight">Pools</span></span>
+          </a>
+          <p class="max-w-sm mb-6 leading-relaxed text-sm">Building the most breathtaking luxury pools in Southern California for 15 years. Licensed, insured, and 5-star rated.</p>
+          <!-- Trust signals in footer -->
+          <div class="flex flex-wrap gap-3 mb-7">
+            <span class="text-xs bg-white/10 border border-white/15 px-3 py-1.5 rounded-full flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-green-400"></i> Licensed &amp; Insured</span>
+            <span class="text-xs bg-white/10 border border-white/15 px-3 py-1.5 rounded-full flex items-center gap-1.5"><i data-lucide="award" class="w-3.5 h-3.5 text-ctaLight"></i> A+ BBB Rating</span>
+            <span class="text-xs bg-white/10 border border-white/15 px-3 py-1.5 rounded-full flex items-center gap-1.5"><i data-lucide="star" class="w-3.5 h-3.5 text-ctaLight fill-current"></i> 4.9 Google Stars</span>
+          </div>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center hover:bg-ctaLight hover:text-white transition-all" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center hover:bg-ctaLight hover:text-white transition-all" aria-label="Facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center hover:bg-ctaLight hover:text-white transition-all" aria-label="Houzz">
+              <i data-lucide="home" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h4 class="font-heading font-bold text-lg text-white mb-5">Services</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#services" class="hover:text-ctaLight transition-colors">New Pool Construction</a></li>
+            <li><a href="#services" class="hover:text-ctaLight transition-colors">Pool Remodeling</a></li>
+            <li><a href="#services" class="hover:text-ctaLight transition-colors">Weekly Maintenance</a></li>
+            <li><a href="#services" class="hover:text-ctaLight transition-colors">Equipment Repair</a></li>
+            <li><a href="#services" class="hover:text-ctaLight transition-colors">Outdoor &amp; Landscape</a></li>
+            <li><a href="#consultation" class="hover:text-ctaLight transition-colors">Free 3D Design</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="font-heading font-bold text-lg text-white mb-5">Contact</h4>
+          <ul class="space-y-4 text-sm">
+            <li class="flex items-start gap-3">
+              <i data-lucide="phone" class="w-5 h-5 text-ctaLight shrink-0 mt-0.5"></i>
+              <a href="tel:5551234567" class="hover:text-white transition-colors">(555) 123-4567<br/><span class="text-xs text-white/40">7 days a week, 8am to 6pm</span></a>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="mail" class="w-5 h-5 text-ctaLight shrink-0 mt-0.5"></i>
+              <a href="mailto:design@oasispools.com" class="hover:text-white transition-colors">design@oasispools.com</a>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="map-pin" class="w-5 h-5 text-ctaLight shrink-0 mt-1"></i>
+              <span>123 Luxury Lane<br/>Beverly Hills, CA 90210</span>
+            </li>
+          </ul>
+          <a href="#consultation" class="btn-cta text-xs px-5 py-2.5 mt-6 inline-flex">
+            Book Consultation
+          </a>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 mt-14 pt-8 border-t border-white/10 text-xs flex flex-col md:flex-row justify-between items-center gap-4 text-white/40">
+        <p>&copy; 2026 OasisPools. All rights reserved. Licensed Contractor #CA-789234.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+          <a href="#" class="hover:text-white transition-colors">Sitemap</a>
+        </div>
+      </div>
+    </footer>
+
+
+    <!-- ============================================================
+         STICKY MOBILE CTA
+    ============================================================ -->
+    <div id="sticky-cta" class="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-primary shadow-2xl border-t border-white/10">
+      <div class="flex">
+        <a href="tel:5551234567" class="flex-1 flex items-center justify-center gap-2 py-4 text-white font-semibold text-sm border-r border-white/10 hover:bg-white/5 active:bg-white/10 transition-colors">
+          <i data-lucide="phone" class="w-4 h-4 text-ctaLight"></i> Call Us
+        </a>
+        <a href="#consultation" class="flex-1 flex items-center justify-center gap-2 py-4 text-white font-semibold text-sm" style="background: linear-gradient(135deg, #B8860B, #D4A017);">
+          <i data-lucide="calendar" class="w-4 h-4"></i> Free Design
+        </a>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         SCRIPTS
+    ============================================================ -->
+    <script>
+      // Lucide icons
+      lucide.createIcons();
+
+      // Navbar scroll effect
+      window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        if (window.scrollY > 60) {
+          nav.querySelector('div').classList.add('shadow-xl');
+        } else {
+          nav.querySelector('div').classList.remove('shadow-xl');
+        }
+      });
+
+      // Sticky mobile CTA
+      const stickyCta = document.getElementById('sticky-cta');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) {
+          stickyCta.classList.add('visible');
+        } else {
+          stickyCta.classList.remove('visible');
+        }
+      });
+
+      // Service areas — render city pills
+      document.querySelectorAll('[data-city-list]').forEach(el => el.remove());
+
+      // Form submit handler
+      const form = document.getElementById('consultation-form');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const btn = form.querySelector('button[type="submit"]');
+          btn.innerHTML = '<span>✓ Consultation Requested. We\'ll Call Within 2 Hours!</span>';
+          btn.disabled = true;
+          btn.style.background = '#16a34a';
+        });
+      }
+    </script>
+
+  </body>
+</html>

@@ -1,0 +1,22 @@
+# Secrets
+.env
+.vscode/mcp.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Output data
+output/
+
+# Node.js
+node_modules/
+dist/
+.cache/
+
+# Agent files
+.agent/
+
+# Build artifacts
+*.log
