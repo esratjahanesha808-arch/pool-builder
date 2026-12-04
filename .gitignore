@@ -17,6 +17,11 @@ dist/
 
 # Agent files
 .agent/
+build-premium-website/
+*.zip
+
+# Content assets
+content-assets/
 
 # Build artifacts
 *.log

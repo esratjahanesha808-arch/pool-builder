@@ -5,8 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>OasisPools — Luxury Pool Builders | Free 3D Design Consultation</title>
     <meta name="description" content="Award-winning luxury pool construction, renovation, and maintenance. Get a free in-home consultation with 3D rendering. Serving Beverly Hills & surrounding areas." />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -24,13 +31,13 @@
             fontFamily: {
               heading: ['Cormorant', 'serif'],
               body: ['Montserrat', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
             },
           }
         }
       }
     </script>
     <style type="text/tailwindcss">
-      @import url('https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
 
       @layer base {
         body {
@@ -52,21 +59,41 @@
           @apply bg-white shadow-xl -translate-y-2;
         }
         .btn-cta {
-          @apply bg-cta text-white font-semibold rounded-xl transition-all duration-300 cursor-pointer shadow-lg inline-flex items-center gap-2;
+          @apply bg-cta text-white font-semibold rounded-xl transition-all duration-300 cursor-pointer shadow-lg inline-flex items-center gap-2 relative overflow-hidden;
           background: linear-gradient(135deg, #B8860B, #D4A017);
+        }
+        .btn-cta::before,
+        .btn-outline-white::before,
+        .btn-outline-primary::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0));
+          transform: translateY(100%);
+          transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+          pointer-events: none;
+        }
+        .btn-cta:hover::before,
+        .btn-outline-white:hover::before,
+        .btn-outline-primary:hover::before {
+          transform: translateY(0);
         }
         .btn-cta:hover {
           @apply -translate-y-0.5 shadow-xl;
+          transform: scale(1.02) translateY(-2px);
           background: linear-gradient(135deg, #D4A017, #B8860B);
         }
+        .btn-cta:active {
+          transform: scale(0.98);
+        }
         .btn-outline-white {
-          @apply border-2 border-white text-white font-semibold rounded-xl transition-all duration-300 cursor-pointer inline-flex items-center gap-2 backdrop-blur-sm;
+          @apply border-2 border-white text-white font-semibold rounded-xl transition-all duration-300 cursor-pointer inline-flex items-center gap-2 backdrop-blur-sm relative overflow-hidden;
         }
         .btn-outline-white:hover {
           @apply bg-white text-primary -translate-y-0.5;
         }
         .btn-outline-primary {
-          @apply border-2 border-primary text-primary font-semibold rounded-xl transition-all duration-300 cursor-pointer inline-flex items-center gap-2;
+          @apply border-2 border-primary text-primary font-semibold rounded-xl transition-all duration-300 cursor-pointer inline-flex items-center gap-2 relative overflow-hidden;
         }
         .btn-outline-primary:hover {
           @apply bg-primary text-white -translate-y-0.5;
@@ -82,7 +109,7 @@
           @apply text-sm font-semibold uppercase tracking-[0.2em] text-secondary mb-3 block;
         }
         .stat-card {
-          @apply text-center p-6;
+          @apply text-center p-6 relative overflow-hidden;
         }
       }
 
@@ -90,20 +117,46 @@
         0%, 100% { transform: scale(1.05) translateY(0px); }
         50% { transform: scale(1.08) translateY(-8px); }
       }
-      @keyframes fadeUp {
-        from { opacity: 0; transform: translateY(30px); }
-        to { opacity: 1; transform: translateY(0); }
+      @keyframes float-particle {
+        0%, 100% { transform: translateY(0px) scale(1); opacity: 0.45; }
+        50% { transform: translateY(-12px) scale(1.15); opacity: 0.85; }
       }
-      @keyframes shimmer {
-        0% { background-position: -200% center; }
-        100% { background-position: 200% center; }
+      @keyframes ring-pulse {
+        0%   { box-shadow: 0 0 0 0 rgba(30, 111, 181, 0.55); }
+        70%  { box-shadow: 0 0 0 12px rgba(30, 111, 181, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(30, 111, 181, 0); }
+      }
+      @keyframes stat-pop {
+        0%   { transform: scale(0.92); }
+        55%  { transform: scale(1.08); }
+        100% { transform: scale(1); }
+      }
+      @keyframes spin-slow {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
       }
 
       .hero-img { animation: float 18s ease-in-out infinite; }
-      .fade-up { animation: fadeUp 0.8s ease-out forwards; }
-      .fade-up-delay-1 { animation: fadeUp 0.8s ease-out 0.2s both; }
-      .fade-up-delay-2 { animation: fadeUp 0.8s ease-out 0.4s both; }
-      .fade-up-delay-3 { animation: fadeUp 0.8s ease-out 0.6s both; }
+      .particle-dot { animation: float-particle 6s ease-in-out infinite; }
+      .ring-pulse { animation: ring-pulse 2.2s infinite; }
+      .spin-loader { animation: spin-slow 0.9s linear infinite; }
+      .stat-pop-active { animation: stat-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+      .stat-bar-fill {
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .stat-bar-fill.active {
+        transform: scaleX(1);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hero-img,
+        .particle-dot,
+        .ring-pulse {
+          animation-duration: 18s;
+        }
+      }
 
       .hero-overlay {
         background: linear-gradient(
@@ -190,11 +243,19 @@
         <div class="absolute inset-0" style="background: radial-gradient(ellipse at center, transparent 30%, rgba(5,15,35,0.4) 100%);"></div>
       </div>
 
+      <!-- Floating ambient water/gold particles -->
+      <div class="absolute top-28 right-12 z-[5] hidden md:flex gap-5 pointer-events-none" aria-hidden="true">
+        <span class="w-2.5 h-2.5 rounded-full bg-ctaLight/70 blur-[0.5px] particle-dot" style="animation-delay: 0s;"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-sky-300/80 mt-6 particle-dot" style="animation-delay: 1.4s;"></span>
+        <span class="w-3 h-3 rounded-full bg-white/40 mt-2 particle-dot" style="animation-delay: 2.7s;"></span>
+        <span class="w-2 h-2 rounded-full bg-ctaLight/50 mt-10 particle-dot" style="animation-delay: 3.9s;"></span>
+      </div>
+
       <!-- Hero Content -->
-      <div class="relative z-10 text-center px-4 max-w-5xl mx-auto pt-28 pb-16">
+      <div class="relative z-10 text-center px-4 max-w-5xl mx-auto pt-28 pb-16" id="hero-content">
 
         <!-- Trust Pills -->
-        <div class="fade-up flex flex-wrap justify-center gap-3 mb-8">
+        <div class="hero-pills flex flex-wrap justify-center gap-3 mb-8">
           <span class="flex items-center gap-1.5 bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-semibold px-4 py-1.5 rounded-full">
             <i data-lucide="star" class="w-3.5 h-3.5 text-ctaLight fill-current"></i> 4.9-Star Rated
           </span>
@@ -210,18 +271,18 @@
         </div>
 
         <!-- Headline -->
-        <h1 class="fade-up-delay-1 font-heading text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[1.05] mb-6 drop-shadow-2xl">
-          Your Dream Pool,<br/>
-          <span class="font-light italic text-white/95">Masterfully Built.</span>
+        <h1 class="font-heading text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[1.05] mb-6 drop-shadow-2xl">
+          <span class="hero-line-1 block">Your Dream Pool,</span>
+          <span class="hero-line-2 block font-light italic text-white/95">Masterfully Built.</span>
         </h1>
 
         <!-- Subheadline -->
-        <p class="fade-up-delay-2 text-lg md:text-xl text-white/90 mb-10 max-w-2xl mx-auto leading-relaxed drop-shadow-lg font-light">
+        <p class="hero-sub text-lg md:text-xl text-white/90 mb-10 max-w-2xl mx-auto leading-relaxed drop-shadow-lg font-light">
           Award-winning luxury pool construction with complimentary 3D design rendering and a dedicated project manager from day one to final splash.
         </p>
 
         <!-- CTAs -->
-        <div class="fade-up-delay-3 flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+        <div class="hero-cta flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
           <a href="#consultation" class="btn-cta text-base px-9 py-4 shadow-2xl">
             <i data-lucide="calendar" class="w-5 h-5"></i>
             Get My Free 3D Design
@@ -233,8 +294,9 @@
         </div>
 
         <!-- Phone CTA -->
-        <div class="fade-up-delay-3 flex justify-center">
-          <a href="tel:5551234567" class="flex items-center gap-2 text-white/80 hover:text-white transition-colors text-sm">
+        <div class="hero-phone flex justify-center">
+          <a href="tel:5551234567" class="flex items-center gap-2.5 text-white/80 hover:text-white transition-colors text-sm">
+            <span class="w-2 h-2 rounded-full bg-green-400 ring-pulse shrink-0"></span>
             <i data-lucide="phone-call" class="w-4 h-4 text-ctaLight"></i>
             <span>Prefer to talk? Call <strong class="text-white">(555) 123-4567</strong>, we answer 7 days a week</span>
           </a>
@@ -254,7 +316,7 @@
          LEAD CAPTURE FORM (Sticky Overlap)
     ============================================================ -->
     <section id="consultation" class="relative z-20 -mt-16 px-4 max-w-4xl mx-auto">
-      <div class="glass-panel rounded-3xl p-8 md:p-10 shadow-2xl">
+      <div class="glass-panel rounded-3xl p-8 md:p-10 shadow-2xl consultation-card">
         <div class="text-center mb-7">
           <span class="section-label">Free Consultation, No Obligation</span>
           <h2 class="text-2xl md:text-3xl font-heading font-bold text-primary mb-2">Claim Your Free 3D Design Consultation</h2>
@@ -315,30 +377,34 @@
       <div class="max-w-6xl mx-auto px-4">
         <!-- Logo-style trust badges -->
         <p class="text-center text-xs uppercase tracking-[0.25em] text-text/40 font-semibold mb-10">Trusted &amp; Recognized By</p>
-        <div class="flex flex-wrap justify-center items-center gap-8 md:gap-14 mb-16 opacity-50 grayscale">
-          <div class="flex items-center gap-2 font-heading text-xl font-bold text-text"><i data-lucide="star" class="text-cta w-5 h-5"></i> Houzz Best of 2024</div>
-          <div class="flex items-center gap-2 font-heading text-xl font-bold text-text"><i data-lucide="shield" class="text-primary w-5 h-5"></i> A+ BBB</div>
-          <div class="flex items-center gap-2 font-heading text-xl font-bold text-text"><i data-lucide="award" class="text-cta w-5 h-5"></i> APSP Member</div>
-          <div class="flex items-center gap-2 font-heading text-xl font-bold text-text"><i data-lucide="check-circle" class="text-primary w-5 h-5"></i> Google Guaranteed</div>
-          <div class="flex items-center gap-2 font-heading text-xl font-bold text-text"><i data-lucide="building-2" class="text-cta w-5 h-5"></i> Forbes Top Builder</div>
+        <div class="flex flex-wrap justify-center items-center gap-8 md:gap-14 mb-16 opacity-60 grayscale trust-logos">
+          <div class="trust-logo flex items-center gap-2 font-heading text-xl font-bold text-text hover:grayscale-0 hover:opacity-100 transition-all duration-300"><i data-lucide="star" class="text-cta w-5 h-5"></i> Houzz Best of 2024</div>
+          <div class="trust-logo flex items-center gap-2 font-heading text-xl font-bold text-text hover:grayscale-0 hover:opacity-100 transition-all duration-300"><i data-lucide="shield" class="text-primary w-5 h-5"></i> A+ BBB</div>
+          <div class="trust-logo flex items-center gap-2 font-heading text-xl font-bold text-text hover:grayscale-0 hover:opacity-100 transition-all duration-300"><i data-lucide="award" class="text-cta w-5 h-5"></i> APSP Member</div>
+          <div class="trust-logo flex items-center gap-2 font-heading text-xl font-bold text-text hover:grayscale-0 hover:opacity-100 transition-all duration-300"><i data-lucide="check-circle" class="text-primary w-5 h-5"></i> Google Guaranteed</div>
+          <div class="trust-logo flex items-center gap-2 font-heading text-xl font-bold text-text hover:grayscale-0 hover:opacity-100 transition-all duration-300"><i data-lucide="building-2" class="text-cta w-5 h-5"></i> Forbes Top Builder</div>
         </div>
 
         <!-- Stats -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-0 border border-gray-100 rounded-3xl overflow-hidden shadow-md bg-white">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-0 border border-gray-100 rounded-3xl overflow-hidden shadow-md bg-white stats-grid">
           <div class="stat-card border-b md:border-b-0 md:border-r border-gray-100 py-10">
-            <p class="font-heading text-5xl font-bold text-primary mb-2">500+</p>
+            <p class="stat-number font-heading text-5xl md:text-6xl font-bold text-primary mb-3 tabular-nums"><span class="count-up" data-target="500" data-suffix="+">0+</span></p>
+            <div class="w-20 mx-auto mb-3 h-1 rounded-full bg-gray-100 overflow-hidden"><div class="stat-bar-fill h-full w-full bg-gradient-to-r from-primary to-secondary rounded-full"></div></div>
             <p class="text-sm text-text/60 font-medium">Pools Completed</p>
           </div>
           <div class="stat-card border-b md:border-b-0 md:border-r border-gray-100 py-10">
-            <p class="font-heading text-5xl font-bold text-primary mb-2">15</p>
+            <p class="stat-number font-heading text-5xl md:text-6xl font-bold text-primary mb-3 tabular-nums"><span class="count-up" data-target="15" data-suffix="">0</span></p>
+            <div class="w-20 mx-auto mb-3 h-1 rounded-full bg-gray-100 overflow-hidden"><div class="stat-bar-fill h-full w-full bg-gradient-to-r from-secondary to-ctaLight rounded-full"></div></div>
             <p class="text-sm text-text/60 font-medium">Years of Excellence</p>
           </div>
           <div class="stat-card border-r border-gray-100 py-10">
-            <p class="font-heading text-5xl font-bold text-primary mb-2">4.9<span class="text-2xl text-cta">★</span></p>
+            <p class="stat-number font-heading text-5xl md:text-6xl font-bold text-primary mb-3 tabular-nums"><span class="count-up" data-target="4.9" data-decimals="1" data-suffix="">0.0</span><span class="text-2xl text-cta">★</span></p>
+            <div class="w-20 mx-auto mb-3 h-1 rounded-full bg-gray-100 overflow-hidden"><div class="stat-bar-fill h-full w-full bg-gradient-to-r from-cta to-ctaLight rounded-full"></div></div>
             <p class="text-sm text-text/60 font-medium">Average Star Rating</p>
           </div>
           <div class="stat-card py-10">
-            <p class="font-heading text-5xl font-bold text-primary mb-2">100%</p>
+            <p class="stat-number font-heading text-5xl md:text-6xl font-bold text-primary mb-3 tabular-nums"><span class="count-up" data-target="100" data-suffix="%">0%</span></p>
+            <div class="w-20 mx-auto mb-3 h-1 rounded-full bg-gray-100 overflow-hidden"><div class="stat-bar-fill h-full w-full bg-gradient-to-r from-green-600 to-emerald-400 rounded-full"></div></div>
             <p class="text-sm text-text/60 font-medium">Satisfaction Guaranteed</p>
           </div>
         </div>
@@ -420,43 +486,43 @@
           <p class="text-lg text-text/60 max-w-xl mx-auto">From first call to first swim, we make the process easy, transparent, and exciting.</p>
         </div>
 
-        <div class="grid md:grid-cols-4 gap-8 relative">
+        <div class="grid md:grid-cols-4 gap-8 relative process-grid">
           <!-- Step 1 -->
-          <div class="text-center relative">
-            <div class="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg">
+          <div class="text-center relative process-step group">
+            <div class="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-105">
               <i data-lucide="phone" class="w-7 h-7 text-white"></i>
             </div>
-            <div class="absolute top-8 left-[calc(50%+32px)] right-0 hidden md:block h-0.5 bg-gradient-to-r from-primary/40 to-transparent"></div>
+            <div class="step-connector origin-left absolute top-8 left-[calc(50%+32px)] right-0 hidden md:block h-0.5 bg-gradient-to-r from-primary/40 to-transparent"></div>
             <span class="text-xs font-bold text-secondary uppercase tracking-widest mb-2 block">Step 01</span>
             <h4 class="font-heading text-xl font-bold text-primary mb-2">Free Consultation</h4>
             <p class="text-text/60 text-sm leading-relaxed">Call or fill in our form. A design consultant calls you within 2 hours to understand your vision and schedule a site visit.</p>
           </div>
 
           <!-- Step 2 -->
-          <div class="text-center relative">
-            <div class="w-16 h-16 bg-secondary rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg">
+          <div class="text-center relative process-step group">
+            <div class="w-16 h-16 bg-secondary rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-105">
               <i data-lucide="layout" class="w-7 h-7 text-white"></i>
             </div>
-            <div class="absolute top-8 left-[calc(50%+32px)] right-0 hidden md:block h-0.5 bg-gradient-to-r from-secondary/40 to-transparent"></div>
+            <div class="step-connector origin-left absolute top-8 left-[calc(50%+32px)] right-0 hidden md:block h-0.5 bg-gradient-to-r from-secondary/40 to-transparent"></div>
             <span class="text-xs font-bold text-secondary uppercase tracking-widest mb-2 block">Step 02</span>
             <h4 class="font-heading text-xl font-bold text-primary mb-2">3D Design &amp; Quote</h4>
             <p class="text-text/60 text-sm leading-relaxed">We produce a full 3D rendering of your finished pool, free of charge, along with a clear, itemized quote. No surprises.</p>
           </div>
 
           <!-- Step 3 -->
-          <div class="text-center relative">
-            <div class="w-16 h-16 bg-cta rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg">
+          <div class="text-center relative process-step group">
+            <div class="w-16 h-16 bg-cta rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-105">
               <i data-lucide="hard-hat" class="w-7 h-7 text-white"></i>
             </div>
-            <div class="absolute top-8 left-[calc(50%+32px)] right-0 hidden md:block h-0.5 bg-gradient-to-r from-cta/40 to-transparent"></div>
+            <div class="step-connector origin-left absolute top-8 left-[calc(50%+32px)] right-0 hidden md:block h-0.5 bg-gradient-to-r from-cta/40 to-transparent"></div>
             <span class="text-xs font-bold text-cta uppercase tracking-widest mb-2 block">Step 03</span>
             <h4 class="font-heading text-xl font-bold text-primary mb-2">We Build</h4>
             <p class="text-text/60 text-sm leading-relaxed">Your dedicated project manager oversees every phase, with weekly photo updates sent straight to your phone.</p>
           </div>
 
           <!-- Step 4 -->
-          <div class="text-center">
-            <div class="w-16 h-16 bg-green-600 rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg">
+          <div class="text-center process-step group">
+            <div class="w-16 h-16 bg-green-600 rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-105">
               <i data-lucide="waves" class="w-7 h-7 text-white"></i>
             </div>
             <span class="text-xs font-bold text-green-600 uppercase tracking-widest mb-2 block">Step 04</span>
@@ -483,7 +549,7 @@
         </div>
 
         <!-- 3-image grid -->
-        <div class="flex flex-col md:flex-row gap-5">
+        <div class="flex flex-col md:flex-row gap-5 gallery-grid">
           <!-- Large feature image -->
           <div class="relative rounded-3xl overflow-hidden group cursor-pointer shadow-xl w-full md:w-7/12 h-72 md:h-[420px]">
             <img src="https://images.unsplash.com/photo-1576610616656-d3aa5d1f4534?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=85" alt="Luxury Infinity Edge Pool" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -545,9 +611,9 @@
           <p class="text-white/60 text-sm">4.9 stars across 340+ verified Google reviews</p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-7">
+        <div class="grid md:grid-cols-3 gap-7 reviews-grid">
           <!-- Review 1 -->
-          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-8">
+          <div class="review-card bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-8 transition-transform duration-300 hover:-translate-y-1">
             <div class="review-stars text-lg mb-4">★★★★★</div>
             <p class="text-white/90 text-sm leading-relaxed mb-6 italic">"OasisPools turned our plain backyard into something straight out of a resort magazine. The 3D rendering they showed us before breaking ground was exactly what we got — no surprises, no shortcuts."</p>
             <div class="flex items-center gap-4">
@@ -563,7 +629,7 @@
           </div>
 
           <!-- Review 2 -->
-          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-8 scale-[1.02] shadow-2xl">
+          <div class="review-card bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-8 scale-[1.02] shadow-2xl transition-transform duration-300 hover:-translate-y-1">
             <div class="review-stars text-lg mb-4">★★★★★</div>
             <p class="text-white/90 text-sm leading-relaxed mb-6 italic">"We had two other companies flake on us before calling OasisPools. They showed up on time every single day, communicated constantly, and finished ahead of schedule. Absolutely professional."</p>
             <div class="flex items-center gap-4">
@@ -579,7 +645,7 @@
           </div>
 
           <!-- Review 3 -->
-          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-8">
+          <div class="review-card bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-8 transition-transform duration-300 hover:-translate-y-1">
             <div class="review-stars text-lg mb-4">★★★★★</div>
             <p class="text-white/90 text-sm leading-relaxed mb-6 italic">"Their weekly maintenance team is incredibly thorough. They send a digital report with photos after every visit. My pool has never looked this good and I never have to worry about it."</p>
             <div class="flex items-center gap-4">
@@ -614,19 +680,19 @@
         <span class="section-label">Local Experts</span>
         <h2 class="text-3xl md:text-4xl font-heading font-bold text-primary mb-4">Serving Southern California</h2>
         <p class="text-text/60 mb-10 max-w-xl mx-auto">We build and maintain pools across the greater Los Angeles area. Our crews are local with no long drives and no project delays.</p>
-        <div class="flex flex-wrap justify-center gap-3">
-          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Beverly Hills</span>
-          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">West Hollywood</span>
-          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Bel Air</span>
-          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Malibu</span>
-          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Santa Monica</span>
-          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Brentwood</span>
-          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Calabasas</span>
-          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Encino</span>
-          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Sherman Oaks</span>
-          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Studio City</span>
-          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Pasadena</span>
-          <span class="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary transition-colors cursor-pointer shadow-sm">Glendale</span>
+        <div class="flex flex-wrap justify-center gap-3 areas-grid">
+          <span class="area-pill px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary hover:-translate-y-0.5 transition-all cursor-pointer shadow-sm">Beverly Hills</span>
+          <span class="area-pill px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary hover:-translate-y-0.5 transition-all cursor-pointer shadow-sm">West Hollywood</span>
+          <span class="area-pill px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary hover:-translate-y-0.5 transition-all cursor-pointer shadow-sm">Bel Air</span>
+          <span class="area-pill px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary hover:-translate-y-0.5 transition-all cursor-pointer shadow-sm">Malibu</span>
+          <span class="area-pill px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary hover:-translate-y-0.5 transition-all cursor-pointer shadow-sm">Santa Monica</span>
+          <span class="area-pill px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary hover:-translate-y-0.5 transition-all cursor-pointer shadow-sm">Brentwood</span>
+          <span class="area-pill px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary hover:-translate-y-0.5 transition-all cursor-pointer shadow-sm">Calabasas</span>
+          <span class="area-pill px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary hover:-translate-y-0.5 transition-all cursor-pointer shadow-sm">Encino</span>
+          <span class="area-pill px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary hover:-translate-y-0.5 transition-all cursor-pointer shadow-sm">Sherman Oaks</span>
+          <span class="area-pill px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary hover:-translate-y-0.5 transition-all cursor-pointer shadow-sm">Studio City</span>
+          <span class="area-pill px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary hover:-translate-y-0.5 transition-all cursor-pointer shadow-sm">Pasadena</span>
+          <span class="area-pill px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-text hover:border-secondary hover:text-secondary hover:-translate-y-0.5 transition-all cursor-pointer shadow-sm">Glendale</span>
         </div>
         <p class="text-text/40 text-xs mt-8">Don't see your city? <a href="#consultation" class="text-secondary underline">Contact us</a>, we likely serve your area.</p>
       </div>
@@ -642,7 +708,7 @@
         <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(8,20,45,0.85) 0%, rgba(8,20,45,0.6) 60%, rgba(8,20,45,0.3) 100%);"></div>
         <div class="absolute inset-0 flex items-center">
           <div class="max-w-7xl mx-auto px-8 w-full">
-            <div class="max-w-xl">
+            <div class="max-w-xl mid-cta-content">
               <p class="text-white/70 text-sm font-semibold uppercase tracking-widest mb-3">Limited Consultation Slots</p>
               <h2 class="font-heading text-3xl md:text-4xl font-bold text-white mb-5 leading-tight">Ready to See Your Dream Pool in 3D Before We Build?</h2>
               <a href="#consultation" class="btn-cta px-8 py-4 text-base">
@@ -750,11 +816,15 @@
 
 
     <!-- ============================================================
-         SCRIPTS
+         SCRIPTS & ANIMATIONS
     ============================================================ -->
     <script>
       // Lucide icons
       lucide.createIcons();
+
+      const prefersReducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       // Navbar scroll effect
       window.addEventListener('scroll', () => {
@@ -776,18 +846,241 @@
         }
       });
 
+      // CountUp animation for stats numbers (with progress bar + pop finish)
+      function startStatsCountUp() {
+        document.querySelectorAll('.stat-card').forEach((card, idx) => {
+          const el = card.querySelector('.count-up');
+          const numWrap = card.querySelector('.stat-number');
+          const bar = card.querySelector('.stat-bar-fill');
+          if (!el || el.dataset.animated === '1') return;
+          el.dataset.animated = '1';
+
+          const target = parseFloat(el.dataset.target || '0');
+          const decimals = parseInt(el.dataset.decimals || '0', 10);
+          const suffix = el.dataset.suffix || '';
+
+          setTimeout(() => {
+            if (bar) bar.classList.add('active');
+            const startTs = performance.now();
+            const duration = 2000;
+            const tick = (now) => {
+              const t = Math.min(1, (now - startTs) / duration);
+              const eased = 1 - Math.pow(1 - t, 3);
+              const val = target * eased;
+              el.textContent = (decimals ? val.toFixed(decimals) : Math.round(val)) + suffix;
+              if (t < 1) {
+                requestAnimationFrame(tick);
+              } else if (numWrap) {
+                numWrap.classList.add('stat-pop-active');
+              }
+            };
+            requestAnimationFrame(tick);
+          }, idx * 140);
+        });
+      }
+
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          const statsGrid = document.querySelector('.stats-grid');
+          if (!statsGrid) return;
+          const statsObs = new IntersectionObserver(
+            (entries) => {
+              if (entries[0].isIntersecting) {
+                startStatsCountUp();
+                statsObs.disconnect();
+              }
+            },
+            { threshold: 0.25 }
+          );
+          statsObs.observe(statsGrid);
+        }, 250);
+      });
+
+      // GSAP Hero Stagger & ScrollTrigger Reveals (Numbers, Process, Gallery, Reviews, Areas, Mid CTA)
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.from('.hero-pills span', {
+          y: 18,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.08,
+          delay: 0.15,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+        gsap.from('.hero-line-1', {
+          y: 40,
+          opacity: 0,
+          duration: 0.95,
+          delay: 0.3,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+        gsap.from('.hero-line-2', {
+          y: 55,
+          opacity: 0,
+          duration: 1.05,
+          delay: 0.48,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+        gsap.from('.hero-sub, .hero-cta, .hero-phone', {
+          y: 24,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.12,
+          delay: 0.7,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+
+        // Subtle hero scroll parallax
+        gsap.to('#hero-content', {
+          y: 65,
+          opacity: 0.25,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#hero-content',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+
+        gsap.from('.consultation-card', {
+          y: 40,
+          opacity: 0,
+          duration: 0.9,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '#consultation', start: 'top 90%', once: true },
+        });
+
+        gsap.from('.trust-logo', {
+          y: 18,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.1,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.trust-logos', start: 'top 88%', once: true },
+        });
+
+        gsap.from('.stats-grid', {
+          y: 28,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.stats-grid',
+            start: 'top 88%',
+            once: true,
+          },
+        });
+
+        gsap.from('.process-step', {
+          y: 38,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.16,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.process-grid', start: 'top 84%', once: true },
+        });
+
+        gsap.from('.process-step > div:first-child', {
+          scale: 0.75,
+          duration: 0.6,
+          stagger: 0.16,
+          ease: 'back.out(1.7)',
+          clearProps: 'transform',
+          scrollTrigger: { trigger: '.process-grid', start: 'top 84%', once: true },
+        });
+
+        gsap.from('.step-connector', {
+          scaleX: 0,
+          duration: 0.85,
+          stagger: 0.2,
+          delay: 0.25,
+          ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: { trigger: '.process-grid', start: 'top 84%', once: true },
+        });
+
+        gsap.from('.gallery-grid > div', {
+          y: 38,
+          scale: 0.97,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.16,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.gallery-grid', start: 'top 85%', once: true },
+        });
+
+        gsap.from('.review-card', {
+          y: 40,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.reviews-grid', start: 'top 84%', once: true },
+        });
+
+        gsap.from('.review-stars', {
+          scale: 0.8,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.15,
+          delay: 0.25,
+          ease: 'back.out(1.6)',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.reviews-grid', start: 'top 84%', once: true },
+        });
+
+        gsap.from('.area-pill', {
+          scale: 0.88,
+          y: 18,
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.045,
+          ease: 'back.out(1.4)',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.areas-grid', start: 'top 88%', once: true },
+        });
+
+        gsap.from('.mid-cta-content', {
+          x: -36,
+          opacity: 0,
+          duration: 0.85,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.mid-cta-content', start: 'top 86%', once: true },
+        });
+
+        window.addEventListener('load', () => {
+          setTimeout(() => ScrollTrigger.refresh(), 200);
+        });
+      }
+
       // Service areas — render city pills
       document.querySelectorAll('[data-city-list]').forEach(el => el.remove());
 
-      // Form submit handler
+      // Form submit handler (idle -> sending -> sent state machine)
       const form = document.getElementById('consultation-form');
       if (form) {
         form.addEventListener('submit', (e) => {
           e.preventDefault();
           const btn = form.querySelector('button[type="submit"]');
-          btn.innerHTML = '<span>✓ Consultation Requested. We\'ll Call Within 2 Hours!</span>';
           btn.disabled = true;
-          btn.style.background = '#16a34a';
+          btn.innerHTML = '<svg class="w-5 h-5 spin-loader" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg><span>Sending Request...</span>';
+          setTimeout(() => {
+            btn.innerHTML = '<span>✓ Consultation Requested. We\'ll Call Within 2 Hours!</span>';
+            btn.style.background = '#16a34a';
+          }, 700);
         });
       }
     </script>
